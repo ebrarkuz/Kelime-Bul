@@ -8,25 +8,26 @@ import {
   submitGuess,
   WORD_LENGTH,
 } from "./core/wordleCore.js";
+import { TDK_FIVE_LETTER_WORDS } from "./data/words.js";
 import "./styles.css";
 
-const ANSWERS = ["kalem", "deniz", "kitap", "bulut", "orman"];
-const VALID_WORDS = [...ANSWERS, "kekik", "limon", "radyo", "zaman", "sabah"];
 const KEY_ROWS = ["ertyuıopğü", "asdfghjklşi", "zcvbnmöç"];
 
 function pickAnswer() {
-  return ANSWERS[Math.floor(Math.random() * ANSWERS.length)];
+  return TDK_FIVE_LETTER_WORDS[
+    Math.floor(Math.random() * TDK_FIVE_LETTER_WORDS.length)
+  ];
 }
 
 function App() {
   const [game, setGame] = React.useState(() =>
-    createGame(pickAnswer(), { validWords: VALID_WORDS }),
+    createGame(pickAnswer(), { validWords: TDK_FIVE_LETTER_WORDS }),
   );
   const [currentGuess, setCurrentGuess] = React.useState("");
   const [message, setMessage] = React.useState("5 harfli bir kelime dene.");
 
   function restartGame() {
-    setGame(createGame(pickAnswer(), { validWords: VALID_WORDS }));
+    setGame(createGame(pickAnswer(), { validWords: TDK_FIVE_LETTER_WORDS }));
     setCurrentGuess("");
     setMessage("Yeni oyun hazir.");
   }

@@ -1,5 +1,6 @@
 node_modules/
 dist/
+tdk-autocomplete.json
 .env
 .env.*
 npm-debug.log*
