@@ -3,6 +3,22 @@
 Türkçe Wordle benzeri kelime bulma oyunu. Arayüz React/Vite ile yazıldı,
 masaüstü uygulaması Tauri ile paketleniyor.
 
+<p align="center">
+  <img src="docs/oynanis.gif" alt="Kelime Bul oynanış örneği" width="360" />
+</p>
+
+## Nasıl Oynanır
+
+5 harfli gizli kelimeyi 6 denemede bulmaya çalış. Her tahminden sonra harfler
+renklenir:
+
+- 🟩 **Yeşil:** harf kelimede var ve doğru yerde
+- 🟨 **Sarı:** harf kelimede var ama başka bir yerde
+- ⬛ **Gri:** harf kelimede yok
+
+Klavyeden yazabilir ya da ekrandaki tuşları kullanabilirsin. Tahmini göndermek
+için **Enter / Gir**, harf silmek için **Backspace / Sil**.
+
 ## Proje Yapısı
 
 ```text
@@ -14,6 +30,12 @@ src/
     wordleCore.test.js  Oyun çekirdeği testleri
   data/
     words.js            TDK'dan üretilmiş 5 harfli kelime listesi
+
+public/
+  logo.svg              Oyunun logosu (web ikonu ve başlık)
+
+docs/
+  oynanis.gif           README'deki oynanış animasyonu
 
 src-tauri/
   tauri.conf.json       Masaüstü uygulama ayarları
