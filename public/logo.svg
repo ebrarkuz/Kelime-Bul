@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Arka plan: yuvarlak köşeli yeşil kare -->
+  <rect width="512" height="512" rx="112" fill="#4f7d43"/>
+
+  <!-- Arkadaki küçük harf kareleri (sarı ve gri ipuçları) -->
+  <rect x="300" y="64" width="128" height="128" rx="22" fill="#c89b3c"/>
+  <rect x="64" y="300" width="128" height="128" rx="22" fill="#6d7169"/>
+
+  <!-- Büyüteç camı -->
+  <circle cx="236" cy="236" r="128" fill="#fffaf0"/>
+  <circle cx="236" cy="236" r="128" fill="none" stroke="#1a1f16" stroke-width="26"/>
+
+  <!-- Büyüteç sapı -->
+  <line x1="330" y1="330" x2="420" y2="420" stroke="#1a1f16" stroke-width="48" stroke-linecap="round"/>
+
+  <!-- Camın içindeki K harfi -->
+  <g stroke="#4f7d43" stroke-width="34" stroke-linecap="round" fill="none">
+    <line x1="198" y1="174" x2="198" y2="298"/>
+    <line x1="208" y1="240" x2="272" y2="174"/>
+    <line x1="226" y1="224" x2="276" y2="298"/>
+  </g>
+</svg>

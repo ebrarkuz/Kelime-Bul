@@ -98,7 +98,10 @@ function App() {
   return (
     <main className="app-shell">
       <header className="topbar">
-        <h1>Kelime Bul</h1>
+        <div className="brand">
+          <img className="logo" src="/logo.svg" alt="" />
+          <h1>Kelime Bul</h1>
+        </div>
         <button className="icon-button" type="button" onClick={restartGame}>
           <RefreshCw size={18} />
           <span>Yeni</span>

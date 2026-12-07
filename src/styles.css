@@ -13,7 +13,6 @@
 body {
   margin: 0;
   min-width: 320px;
-  min-height: 100vh;
 }
 
 button {
@@ -22,12 +21,16 @@ button {
 
 .app-shell {
   width: min(100%, 520px);
-  min-height: 100vh;
+  /* Tam ekran yüksekliği: sayfa asla kaydırma gerektirmesin */
+  height: 100vh;
+  height: 100dvh;
+  min-height: 480px;
   margin: 0 auto;
-  padding: 24px 16px;
+  padding: 16px 16px 20px;
   display: grid;
-  grid-template-rows: auto 1fr auto auto;
-  gap: 18px;
+  /* başlık | tahta (kalan tüm alan) | mesaj | klavye */
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  gap: 14px;
 }
 
 .topbar {
@@ -35,7 +38,18 @@ button {
   align-items: center;
   justify-content: space-between;
   border-bottom: 2px solid #d6cfbf;
-  padding-bottom: 14px;
+  padding-bottom: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  width: 36px;
+  height: 36px;
 }
 
 .topbar h1 {
@@ -58,26 +72,39 @@ button {
 }
 
 .board {
+  /* Tahta kendine kalan alanı ölçebilsin diye "container" yapıyoruz */
+  container-type: size;
+  min-height: 0;
   display: grid;
   align-content: center;
-  gap: 8px;
+  justify-content: center;
+  gap: var(--gap);
+  --gap: 8px;
 }
 
 .row {
+  /* Kare boyutu: genişliğe göre (5 kare) ve yüksekliğe göre (6 satır)
+     hesaplanır, hangisi küçükse o seçilir. Böylece tahta hep sığar. */
+  --tile: min(
+    (100cqw - 4 * var(--gap)) / 5,
+    (100cqh - 5 * var(--gap)) / 6,
+    80px
+  );
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(5, var(--tile));
+  gap: var(--gap);
 }
 
 .tile {
-  aspect-ratio: 1;
+  width: var(--tile);
+  height: var(--tile);
   border: 2px solid #bbb4a6;
   border-radius: 8px;
   display: grid;
   place-items: center;
   background: #fffdf8;
   color: #1a1f16;
-  font-size: 32px;
+  font-size: calc(var(--tile) * 0.5);
   font-weight: 800;
   text-transform: uppercase;
 }
@@ -122,9 +149,12 @@ button {
 }
 
 .key {
+  /* Tuşlar satıra sığacak kadar daralabilir, en fazla 42px olur */
+  flex: 1 1 0;
   min-width: 0;
-  width: 40px;
+  max-width: 42px;
   height: 46px;
+  padding: 0;
   border: 1px solid #c9c0af;
   border-radius: 8px;
   background: #e5ded0;
@@ -135,21 +165,21 @@ button {
 }
 
 .key.wide {
-  width: 78px;
+  flex: 0 0 78px;
+  max-width: none;
 }
 
 @media (max-width: 420px) {
   .app-shell {
-    padding: 16px 10px;
-    gap: 14px;
+    padding: 12px 10px 14px;
+    gap: 12px;
   }
 
-  .row {
-    gap: 6px;
+  .board {
+    --gap: 6px;
   }
 
   .tile {
-    font-size: 26px;
     border-radius: 6px;
   }
 
@@ -158,12 +188,11 @@ button {
   }
 
   .key {
-    width: 32px;
     height: 44px;
     border-radius: 6px;
   }
 
   .key.wide {
-    width: 68px;
+    flex-basis: 68px;
   }
 }
