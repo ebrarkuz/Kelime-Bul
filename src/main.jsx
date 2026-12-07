@@ -98,7 +98,7 @@ function App() {
   return (
     <main className="app-shell">
       <header className="topbar">
-        <h1>Wordle</h1>
+        <h1>Kelime Bul</h1>
         <button className="icon-button" type="button" onClick={restartGame}>
           <RefreshCw size={18} />
           <span>Yeni</span>

@@ -1,4 +1,4 @@
-# Wordle Oyun Cekirdegi
+# Kelime Bul Oyun Cekirdegi
 
 Bu cekirdek React, Tauri veya Capacitor'a bagli degildir. Amacimiz oyun
 kurallarini saf JavaScript fonksiyonlariyla yazmak; daha sonra ayni mantigi

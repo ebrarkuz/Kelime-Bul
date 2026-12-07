@@ -28,4 +28,4 @@ const won = submitGuess(game, "deniz");
 assert.equal(won.ok, true);
 assert.equal(won.game.status, GameStatus.won);
 
-console.log("wordle core tests passed");
+console.log("kelime-bul core tests passed");
