@@ -13,12 +13,17 @@ export const GameStatus = Object.freeze({
   lost: "lost",
 });
 
-export function normalizeGuess(value) {
-  return value.trim().toLocaleLowerCase("tr-TR");
+export const DEFAULT_LOCALE = "tr-TR";
+
+// Küçük harfe çevirme dile göre değişir: Türkçede "I" -> "ı",
+// İngilizcede "I" -> "i".
+export function normalizeGuess(value, locale = DEFAULT_LOCALE) {
+  return value.trim().toLocaleLowerCase(locale);
 }
 
 export function createGame(answer, options = {}) {
-  const normalizedAnswer = normalizeGuess(answer);
+  const locale = options.locale ?? DEFAULT_LOCALE;
+  const normalizedAnswer = normalizeGuess(answer, locale);
 
   if (normalizedAnswer.length !== WORD_LENGTH) {
     throw new Error(`Answer must be ${WORD_LENGTH} letters.`);
@@ -26,8 +31,11 @@ export function createGame(answer, options = {}) {
 
   return {
     answer: normalizedAnswer,
+    locale,
     maxAttempts: options.maxAttempts ?? MAX_ATTEMPTS,
-    validWords: new Set((options.validWords ?? []).map(normalizeGuess)),
+    validWords: new Set(
+      (options.validWords ?? []).map((word) => normalizeGuess(word, locale)),
+    ),
     guesses: [],
     status: GameStatus.playing,
     keyboard: {},
@@ -43,7 +51,7 @@ export function submitGuess(game, rawGuess) {
     };
   }
 
-  const guess = normalizeGuess(rawGuess);
+  const guess = normalizeGuess(rawGuess, game.locale);
 
   if (guess.length !== WORD_LENGTH) {
     return {
@@ -61,7 +69,7 @@ export function submitGuess(game, rawGuess) {
     };
   }
 
-  const result = scoreGuess(game.answer, guess);
+  const result = scoreGuess(game.answer, guess, game.locale);
   const nextGuesses = [...game.guesses, { word: guess, result }];
   const didWin = guess === game.answer;
   const didLose = !didWin && nextGuesses.length >= game.maxAttempts;
@@ -80,9 +88,9 @@ export function submitGuess(game, rawGuess) {
   };
 }
 
-export function scoreGuess(answer, guess) {
-  const normalizedAnswer = normalizeGuess(answer);
-  const normalizedGuess = normalizeGuess(guess);
+export function scoreGuess(answer, guess, locale = DEFAULT_LOCALE) {
+  const normalizedAnswer = normalizeGuess(answer, locale);
+  const normalizedGuess = normalizeGuess(guess, locale);
 
   if (
     normalizedAnswer.length !== WORD_LENGTH ||

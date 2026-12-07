@@ -9,6 +9,8 @@ masaustu ve mobil arayuzlerden kullanmak.
 Oyun durumu su alanlardan olusur:
 
 - `answer`: Bulunacak 5 harfli kelime.
+- `locale`: Harf donusumlerinde kullanilan dil (`tr-TR` veya `en-US`).
+  Turkcede `I` -> `ı`, Ingilizcede `I` -> `i` olur.
 - `maxAttempts`: Toplam tahmin hakki. Varsayilan deger `6`.
 - `validWords`: Kabul edilen kelimeler listesi. Bos olursa liste kontrolu
   yapilmaz.

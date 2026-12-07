@@ -1,6 +1,6 @@
 # Kelime Bul
 
-Türkçe Wordle benzeri kelime bulma oyunu. Arayüz React/Vite ile yazıldı,
+Türkçe ve İngilizce oynanabilen, Wordle benzeri kelime bulma oyunu. Arayüz React/Vite ile yazıldı,
 masaüstü uygulaması Tauri ile paketleniyor.
 
 <p align="center">
@@ -19,6 +19,20 @@ renklenir:
 Klavyeden yazabilir ya da ekrandaki tuşları kullanabilirsin. Tahmini göndermek
 için **Enter / Gir**, harf silmek için **Backspace / Sil**.
 
+## Diller
+
+Sağ üstteki **TR / EN** düğmesiyle oyun dili değiştirilir. Seçilen dil
+hatırlanır.
+
+| Dil | Cevaplar | Kabul edilen tahminler | Kaynak |
+|---|---|---|---|
+| Türkçe | TDK'daki 5 harfli kelimeler | Aynı liste | [TDK Güncel Türkçe Sözlük](https://sozluk.gov.tr/) |
+| İngilizce | ~790 yaygın günlük kelime | ~6400 kelime | [SCOWL](http://wordlist.aspell.net/) |
+
+İngilizce cevaplar SCOWL'un en yaygın kelimeleri içeren seviyelerinden (≤20)
+seçilir; çoğul ve çekimli haller (`cells`, `wiped`) ile teknik/zor kelimeler
+çıkarılır. Tahmin olarak daha geniş liste (≤70) kabul edilir.
+
 ## Proje Yapısı
 
 ```text
@@ -30,6 +44,7 @@ src/
     wordleCore.test.js  Oyun çekirdeği testleri
   data/
     words.js            TDK'dan üretilmiş 5 harfli kelime listesi
+    words-en.js         SCOWL'dan üretilmiş İngilizce kelime listeleri
 
 public/
   logo.svg              Oyunun logosu (web ikonu ve başlık)
@@ -44,7 +59,8 @@ src-tauri/
   icons/icon.ico        Uygulama ikonu
 
 scripts/
-  build-tdk-words.mjs   TDK verisinden kelime listesi üretir
+  build-tdk-words.mjs      TDK verisinden kelime listesi üretir
+  build-english-words.mjs  SCOWL verisinden İngilizce listeleri üretir
 ```
 
 ## Web Olarak Çalıştırma
@@ -91,9 +107,26 @@ src-tauri/target/release/bundle/msi/Kelime Bul_0.1.0_x64_en-US.msi
 Doğrudan çalıştırmak için `kelime-bul.exe`, kurulum yapmak için
 `Kelime Bul_0.1.0_x64-setup.exe` kullanılabilir.
 
+## Kelime Listelerini Yeniden Üretme
+
+```powershell
+npm.cmd run build:words      # Türkçe (TDK)
+npm.cmd run build:words:en   # İngilizce (SCOWL)
+```
+
+İngilizce cevaplardan çıkarılacak ya da eklenecek kelimeler
+`scripts/build-english-words.mjs` içindeki `NOT_AN_ANSWER` ve
+`ALWAYS_AN_ANSWER` listelerinden düzenlenebilir.
+
 ## Test ve Build
 
 ```powershell
 npm.cmd run test:core
 npm.cmd run build
 ```
+
+## Lisanslar
+
+İngilizce kelime listesi SCOWL'dan üretilmiştir:
+Copyright 2000-2018 by Kevin Atkinson. Lisans metninin tamamı
+`src/data/words-en.js` dosyasının başında yer alır.

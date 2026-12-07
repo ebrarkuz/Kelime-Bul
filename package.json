@@ -8,6 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "build:words": "node scripts/build-tdk-words.mjs",
+    "build:words:en": "node scripts/build-english-words.mjs",
     "test:core": "node src/core/wordleCore.test.js",
     "desktop:dev": "tauri dev",
     "desktop:build": "tauri build"

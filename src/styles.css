@@ -52,6 +52,36 @@ button {
   height: 36px;
 }
 
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* TR | EN dil seçici */
+.language-switch {
+  display: inline-flex;
+  border: 1px solid #c9c0af;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fffaf0;
+}
+
+.language-switch button {
+  min-height: 40px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: #6d7169;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.language-switch button.active {
+  background: #4f7d43;
+  color: white;
+}
+
 .topbar h1 {
   margin: 0;
   font-size: 28px;
@@ -173,6 +203,20 @@ button {
   .app-shell {
     padding: 12px 10px 14px;
     gap: 12px;
+  }
+
+  .topbar h1 {
+    font-size: 22px;
+  }
+
+  .logo {
+    width: 30px;
+    height: 30px;
+  }
+
+  .brand,
+  .actions {
+    gap: 6px;
   }
 
   .board {
