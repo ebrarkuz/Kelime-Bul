@@ -1,102 +1,112 @@
 # Kelime Bul
 
-Türkçe ve İngilizce oynanabilen, Wordle benzeri kelime bulma oyunu. Arayüz React/Vite ile yazıldı,
-masaüstü uygulaması Tauri ile paketleniyor.
+**English** | [Türkçe](README.tr.md)
 
-<p align="center">
-  <img src="docs/oynanis.gif" alt="Kelime Bul oynanış örneği" width="360" />
-</p>
+A Wordle-style word guessing game you can play in Turkish or English. The
+interface is built with React/Vite, and the desktop app is packaged with Tauri.
 
-## Nasıl Oynanır
+<table align="center">
+  <tr>
+    <th>Turkish</th>
+    <th>English</th>
+  </tr>
+  <tr>
+    <td><img src="docs/gameplay-tr.gif" alt="Turkish gameplay example" width="340" /></td>
+    <td><img src="docs/gameplay-en.gif" alt="English gameplay example" width="340" /></td>
+  </tr>
+</table>
 
-5 harfli gizli kelimeyi 6 denemede bulmaya çalış. Her tahminden sonra harfler
-renklenir:
+## How to Play
 
-- 🟩 **Yeşil:** harf kelimede var ve doğru yerde
-- 🟨 **Sarı:** harf kelimede var ama başka bir yerde
-- ⬛ **Gri:** harf kelimede yok
+Find the hidden 5-letter word in 6 tries. After each guess, the letters change
+color:
 
-Klavyeden yazabilir ya da ekrandaki tuşları kullanabilirsin. Tahmini göndermek
-için **Enter / Gir**, harf silmek için **Backspace / Sil**.
+- 🟩 **Green:** the letter is in the word and in the right spot
+- 🟨 **Yellow:** the letter is in the word but in a different spot
+- ⬛ **Gray:** the letter is not in the word
 
-## Diller
+Type on your keyboard or use the on-screen keys. Press **Enter** to submit a
+guess and **Backspace / Delete** to remove a letter.
 
-Sağ üstteki **TR / EN** düğmesiyle oyun dili değiştirilir. Seçilen dil
-hatırlanır.
+## Languages
 
-| Dil | Cevaplar | Kabul edilen tahminler | Kaynak |
+Use the **TR / EN** switch in the top right corner to change the game
+language. Your choice is remembered.
+
+| Language | Answers | Accepted guesses | Source |
 |---|---|---|---|
-| Türkçe | TDK'daki 5 harfli kelimeler | Aynı liste | [TDK Güncel Türkçe Sözlük](https://sozluk.gov.tr/) |
-| İngilizce | ~790 yaygın günlük kelime | ~6400 kelime | [SCOWL](http://wordlist.aspell.net/) |
+| Turkish | 5-letter words from TDK | Same list | [TDK Güncel Türkçe Sözlük](https://sozluk.gov.tr/) |
+| English | ~790 common everyday words | ~6,400 words | [SCOWL](http://wordlist.aspell.net/) |
 
-İngilizce cevaplar SCOWL'un en yaygın kelimeleri içeren seviyelerinden (≤20)
-seçilir; çoğul ve çekimli haller (`cells`, `wiped`) ile teknik/zor kelimeler
-çıkarılır. Tahmin olarak daha geniş liste (≤70) kabul edilir.
+English answers come from SCOWL's most common word levels (size ≤ 20).
+Plurals and inflected forms (`cells`, `wiped`) and technical or hard words are
+removed. A larger list (size ≤ 70) is accepted for guesses.
 
-## Proje Yapısı
+## Project Structure
 
 ```text
 src/
-  main.jsx              React arayüzü ve oyun ekranı
-  styles.css            Görsel tasarım
+  main.jsx              React interface and game screen
+  styles.css            Visual design
   core/
-    wordleCore.js       Oyun kuralları ve tahmin algoritması
-    wordleCore.test.js  Oyun çekirdeği testleri
+    wordleCore.js       Game rules and guess scoring
+    wordleCore.test.js  Game core tests
   data/
-    words.js            TDK'dan üretilmiş 5 harfli kelime listesi
-    words-en.js         SCOWL'dan üretilmiş İngilizce kelime listeleri
+    words.js            5-letter Turkish word list generated from TDK
+    words-en.js         English word lists generated from SCOWL
 
 public/
-  logo.svg              Oyunun logosu (web ikonu ve başlık)
+  logo.svg              Game logo (web icon and header)
 
 docs/
-  oynanis.gif           README'deki oynanış animasyonu
+  gameplay-tr.gif       Turkish gameplay animation
+  gameplay-en.gif       English gameplay animation
 
 src-tauri/
-  tauri.conf.json       Masaüstü uygulama ayarları
-  src/main.rs           Tauri başlangıç kodu
-  Cargo.toml            Rust/Tauri bağımlılıkları
-  icons/icon.ico        Uygulama ikonu
+  tauri.conf.json       Desktop app settings
+  src/main.rs           Tauri entry point
+  Cargo.toml            Rust/Tauri dependencies
+  icons/                App icons
 
 scripts/
-  build-tdk-words.mjs      TDK verisinden kelime listesi üretir
-  build-english-words.mjs  SCOWL verisinden İngilizce listeleri üretir
+  build-tdk-words.mjs      Builds the Turkish word list from TDK data
+  build-english-words.mjs  Builds the English word lists from SCOWL data
 ```
 
-## Web Olarak Çalıştırma
+## Running in the Browser
 
 ```powershell
 npm.cmd install
 npm.cmd run dev
 ```
 
-Tarayıcıda aç:
+Then open:
 
 ```text
 http://127.0.0.1:5173
 ```
 
-## Masaüstü Uygulama Olarak Çalıştırma
+## Running as a Desktop App
 
-Rust/Cargo kurulu olmalı. Kontrol:
+Rust/Cargo must be installed. Check with:
 
 ```powershell
 cargo --version
 ```
 
-Geliştirme modunda masaüstü pencereyi aç:
+Open the desktop window in development mode:
 
 ```powershell
 npm.cmd run desktop:dev
 ```
 
-## EXE Oluşturma
+## Building the EXE
 
 ```powershell
 npm.cmd run desktop:build
 ```
 
-Oluşan dosyalar:
+Output files:
 
 ```text
 src-tauri/target/release/kelime-bul.exe
@@ -104,29 +114,28 @@ src-tauri/target/release/bundle/nsis/Kelime Bul_0.1.0_x64-setup.exe
 src-tauri/target/release/bundle/msi/Kelime Bul_0.1.0_x64_en-US.msi
 ```
 
-Doğrudan çalıştırmak için `kelime-bul.exe`, kurulum yapmak için
-`Kelime Bul_0.1.0_x64-setup.exe` kullanılabilir.
+Run `kelime-bul.exe` directly, or use `Kelime Bul_0.1.0_x64-setup.exe` to
+install the app.
 
-## Kelime Listelerini Yeniden Üretme
+## Regenerating the Word Lists
 
 ```powershell
-npm.cmd run build:words      # Türkçe (TDK)
-npm.cmd run build:words:en   # İngilizce (SCOWL)
+npm.cmd run build:words      # Turkish (TDK)
+npm.cmd run build:words:en   # English (SCOWL)
 ```
 
-İngilizce cevaplardan çıkarılacak ya da eklenecek kelimeler
-`scripts/build-english-words.mjs` içindeki `NOT_AN_ANSWER` ve
-`ALWAYS_AN_ANSWER` listelerinden düzenlenebilir.
+To remove or add English answer words, edit the `NOT_AN_ANSWER` and
+`ALWAYS_AN_ANSWER` lists in `scripts/build-english-words.mjs`.
 
-## Test ve Build
+## Tests and Build
 
 ```powershell
 npm.cmd run test:core
 npm.cmd run build
 ```
 
-## Lisanslar
+## Licenses
 
-İngilizce kelime listesi SCOWL'dan üretilmiştir:
-Copyright 2000-2018 by Kevin Atkinson. Lisans metninin tamamı
-`src/data/words-en.js` dosyasının başında yer alır.
+The English word list is generated from SCOWL:
+Copyright 2000-2018 by Kevin Atkinson. The full license text is at the top of
+`src/data/words-en.js`.
